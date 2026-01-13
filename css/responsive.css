@@ -1,0 +1,215 @@
+/* ========================================
+   ARBAB WEBSITE - RESPONSIVE STYLES
+   Mobile-First Media Queries
+   ======================================== */
+
+/* ========== Base Mobile Styles (< 768px) ========== */
+/* Already defined in global.css and components.css */
+
+/* ========== Tablet Styles (768px - 1024px) ========== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* Typography Adjustments */
+    h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    h2 {
+        font-size: var(--font-size-3xl);
+    }
+
+    /* Container */
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    /* Grid Adjustments */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: var(--space-2xl) 0;
+    }
+
+    .hero h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    /* Navigation */
+    .nav-container {
+        padding: var(--space-sm) var(--space-md);
+    }
+}
+
+/* ========== Desktop Styles (> 1024px) ========== */
+@media (min-width: 1025px) {
+
+    /* Container */
+    .container {
+        max-width: var(--max-width-container);
+    }
+
+    /* Grid Layouts */
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Hero Section */
+    .hero-content {
+        max-width: 900px;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ========== Large Desktop (> 1440px) ========== */
+@media (min-width: 1441px) {
+
+    /* Larger spacing for ultra-wide screens */
+    section {
+        padding: var(--space-4xl) 0;
+    }
+
+    .services-grid,
+    .testimonials-grid {
+        gap: var(--space-2xl);
+    }
+}
+
+/* ========== Mobile Portrait (< 480px) ========== */
+@media (max-width: 480px) {
+
+    /* Even smaller fonts for very small screens */
+    h1 {
+        font-size: var(--font-size-3xl);
+    }
+
+    h2 {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* Tighter spacing */
+    .container {
+        padding: 0 var(--space-sm);
+    }
+
+    section {
+        padding: var(--space-xl) 0;
+    }
+
+    /* Buttons full width on very small screens */
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-cta .btn {
+        width: 100%;
+    }
+
+    /* Service cards more compact */
+    .service-card {
+        padding: var(--space-lg);
+    }
+
+    /* Logo smaller */
+    .logo-img {
+        height: 32px;
+    }
+
+    .logo {
+        font-size: var(--font-size-xl);
+    }
+}
+
+/* ========== Landscape Mobile (< 768px height) ========== */
+@media (max-height: 768px) and (orientation: landscape) {
+
+    .hero {
+        min-height: auto;
+        padding: var(--space-xl) 0;
+    }
+
+    section {
+        padding: var(--space-2xl) 0;
+    }
+}
+
+/* ========== Print Styles ========== */
+@media print {
+
+    /* Hide non-essential elements */
+    .header,
+    .footer,
+    .nav-menu,
+    .menu-toggle,
+    .loader-wrapper,
+    .btn,
+    .social-links {
+        display: none !important;
+    }
+
+    /* Optimize for print */
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        page-break-after: avoid;
+    }
+
+    img {
+        max-width: 100%;
+        page-break-inside: avoid;
+    }
+
+    /* Show URLs in links */
+    a[href]::after {
+        content: " (" attr(href) ")";
+    }
+}
+
+/* ========== High Resolution Displays ========== */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+
+    /* Use higher quality images if available */
+    .logo-img,
+    .service-icon {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* ========== Dark Mode Support (Optional) ========== */
+@media (prefers-color-scheme: dark) {
+    /* Currently not implementing dark mode */
+    /* Can be added in future updates */
+}
